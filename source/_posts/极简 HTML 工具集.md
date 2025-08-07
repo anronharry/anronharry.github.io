@@ -7,7 +7,7 @@ tags:
 categories: 工具集
 abbrlink: 2025713
 date: 2025-07-13 14:00:00
-cover: "https://tuchuang.org.cn/imgs/2025/07/24/51ae21bded75aa8d.jpg"
+cover: "https://image.cakee.eu.org/%E5%A3%81%E7%BA%B8.jpg"
 ---
 
 # 极简 HTML 工具集
