@@ -1,0 +1,16 @@
+# 对所有页面设置一个合理的浏览器缓存策略
+# no-cache 意味着浏览器每次都会与Cloudflare确认是否有新版本
+# 这确保了用户总能看到最新的文章列表或页面内容
+/*.html
+  Cache-Control: public, max-age=0, no-cache
+
+# 对那些文件名会随内容改变的资源（如带哈希值的JS/CSS）
+# 设置超长时间的、不可变的缓存
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
