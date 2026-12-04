@@ -144,8 +144,8 @@ home_banner:
     smart_backspace: true # Whether to smart backspace
   # Color of home banner text
   text_color: 
-    light: "#111111" # light mode (Swiss ink)
-    dark: "#f3f4f6" # dark mode
+    light: "#27272a" # light mode (sophisticated charcoal)
+    dark: "#e4e4e7" # dark mode
   # Specific style of the text
   text_style: 
     # Title font size (numeric rem required by Stylus)
@@ -433,12 +433,12 @@ inject:
       :root {
         --swiss-paper: #fafafa;
         --swiss-surface: #ffffff;
-        --swiss-ink: #111111;
-        --swiss-muted: #555555;
-        --swiss-line: rgba(17, 17, 17, 0.10);
-        --swiss-line-strong: rgba(17, 17, 17, 0.22);
-        --swiss-grid-major: rgba(17, 17, 17, 0.055);
-        --swiss-grid-minor: rgba(17, 17, 17, 0.025);
+        --swiss-ink: #27272a;
+        --swiss-muted: #52525b;
+        --swiss-line: rgba(39, 39, 42, 0.10);
+        --swiss-line-strong: rgba(39, 39, 42, 0.22);
+        --swiss-grid-major: rgba(39, 39, 42, 0.055);
+        --swiss-grid-minor: rgba(39, 39, 42, 0.025);
         --swiss-red: #ff002e;
       }
 
@@ -537,6 +537,10 @@ inject:
       }
 
       /* 首屏排版：瑞士大字重 + 留白 + 红色基准线 */
+      .home-banner-container .description,
+      .navbar-container .logo-title {
+        color: var(--swiss-ink) !important;
+      }
       .home-banner-container .description {
         letter-spacing: -0.03em;
         padding: 0 1.5rem;
