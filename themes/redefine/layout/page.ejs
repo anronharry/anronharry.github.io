@@ -10,7 +10,7 @@
 	<%- partial('pages/home/home-background') %>
 	<% } %>
 
-	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+	<div class="main-content-container flex flex-col justify-between <%= (theme.home_banner.enable === true && is_home() && !page.prev) ? '' : 'min-h-dvh' %>">
 		<div class="main-content-header">
 			<%- partial('components/header/navbar') %>
 		</div>
