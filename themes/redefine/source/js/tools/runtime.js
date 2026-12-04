@@ -1,28 +1,31 @@
-const footerRuntime = () => {
-  const startTime = theme.footerStart;
-  window.setTimeout(footerRuntime, 1000); // passing function reference instead of string
+(function () {
+  if (window.__footerRuntimeTimer) return;
 
-  const X = new Date(startTime);
-  const Y = new Date();
-  const T = Y.getTime() - X.getTime();
-  const M = 24 * 60 * 60 * 1000;
-  const a = T / M;
-  const A = Math.floor(a);
-  const b = (a - A) * 24;
-  const B = Math.floor(b);
-  const c = (b - B) * 60;
-  const C = Math.floor((b - B) * 60);
-  const D = Math.floor((c - C) * 60);
+  const updateRuntime = () => {
+    const startTime = window.theme && window.theme.footerStart;
+    if (!startTime) return;
 
-  const runtime_days = document.getElementById("runtime_days");
-  const runtime_hours = document.getElementById("runtime_hours");
-  const runtime_minutes = document.getElementById("runtime_minutes");
-  const runtime_seconds = document.getElementById("runtime_seconds");
+    const diff = Date.now() - new Date(startTime).getTime();
+    if (isNaN(diff) || diff < 0) return;
 
-  if (runtime_days) runtime_days.innerHTML = A;
-  if (runtime_hours) runtime_hours.innerHTML = B;
-  if (runtime_minutes) runtime_minutes.innerHTML = C;
-  if (runtime_seconds) runtime_seconds.innerHTML = D;
-};
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
 
-window.addEventListener("DOMContentLoaded", footerRuntime);
+    const dEl = document.getElementById("runtime_days");
+    const hEl = document.getElementById("runtime_hours");
+    const mEl = document.getElementById("runtime_minutes");
+    const sEl = document.getElementById("runtime_seconds");
+
+    if (dEl) dEl.textContent = days;
+    if (hEl) hEl.textContent = hours;
+    if (mEl) mEl.textContent = minutes;
+    if (sEl) sEl.textContent = seconds;
+  };
+
+  window.addEventListener("DOMContentLoaded", updateRuntime);
+  document.addEventListener("swup:contentReplaced", updateRuntime);
+  updateRuntime();
+  window.__footerRuntimeTimer = window.setInterval(updateRuntime, 1000);
+})();

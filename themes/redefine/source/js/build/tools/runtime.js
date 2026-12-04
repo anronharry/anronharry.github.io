@@ -1,2 +1,31 @@
-const footerRuntime=()=>{const e=theme.footerStart;window.setTimeout(footerRuntime,1e3);const t=new Date(e),n=((new Date).getTime()-t.getTime())/864e5,o=Math.floor(n),m=24*(n-o),d=Math.floor(m),r=60*(m-d),i=Math.floor(60*(m-d)),u=Math.floor(60*(r-i)),a=document.getElementById("runtime_days"),s=document.getElementById("runtime_hours"),M=document.getElementById("runtime_minutes"),c=document.getElementById("runtime_seconds");a&&(a.innerHTML=o),s&&(s.innerHTML=d),M&&(M.innerHTML=i),c&&(c.innerHTML=u)};window.addEventListener("DOMContentLoaded",footerRuntime);
-//# sourceMappingURL=runtime.js.map
+(function () {
+  if (window.__footerRuntimeTimer) return;
+
+  const updateRuntime = () => {
+    const startTime = window.theme && window.theme.footerStart;
+    if (!startTime) return;
+
+    const diff = Date.now() - new Date(startTime).getTime();
+    if (isNaN(diff) || diff < 0) return;
+
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+
+    const dEl = document.getElementById("runtime_days");
+    const hEl = document.getElementById("runtime_hours");
+    const mEl = document.getElementById("runtime_minutes");
+    const sEl = document.getElementById("runtime_seconds");
+
+    if (dEl) dEl.textContent = days;
+    if (hEl) hEl.textContent = hours;
+    if (mEl) mEl.textContent = minutes;
+    if (sEl) sEl.textContent = seconds;
+  };
+
+  window.addEventListener("DOMContentLoaded", updateRuntime);
+  document.addEventListener("swup:contentReplaced", updateRuntime);
+  updateRuntime();
+  window.__footerRuntimeTimer = window.setInterval(updateRuntime, 1000);
+})();

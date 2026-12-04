@@ -775,10 +775,12 @@ inject:
       }
       .page-load-time {
         text-align: center;
-        color: var(--swiss-muted);
-        font-size: 0.85rem;
-        margin: 0.25rem 0 0;
-        font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--third-text-color, var(--swiss-muted));
+        font-size: 0.875rem;
+        margin: 0.35rem 0 0;
+        font-family: inherit;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.01em;
       }
       </style>
     - |
@@ -839,58 +841,37 @@ inject:
     - |
       <!-- 页面加载速度检测 - 兼容 SWUP -->
       <script>
-      // 记录页面开始加载时间
-      const startTime = performance.now();
-      
-      // 创建唯一的页面加载时间显示元素
-      function createLoadTimeElement() {
-        // 先移除已存在的加载时间元素，避免重复
-        const existingElement = document.querySelector('.page-load-time');
-        if (existingElement) {
-          existingElement.remove();
-        }
-        
-        const loadTime = performance.now() - startTime;
-        const loadTimeSeconds = (loadTime / 1000).toFixed(3);
-        
-        const loadTimeElement = document.createElement('div');
-        loadTimeElement.className = 'page-load-time';
-        loadTimeElement.innerHTML = `页面加载时间: ${loadTimeSeconds} 秒`;
-        
-        return loadTimeElement;
-      }
-      
-      // 页面加载完成后显示加载时间
-      window.addEventListener('load', function() {
-        const footer = document.querySelector('footer') || document.querySelector('.footer');
-        if (footer) {
-          footer.appendChild(createLoadTimeElement());
-        }
-      });
-      
-      // 兼容 SWUP 单页应用（安全判空，避免 swup.hooks 未初始化报错）
-      if (typeof swup !== 'undefined' && swup && swup.hooks && typeof swup.hooks.on === 'function') {
-        swup.hooks.on('page:view', function() {
-          setTimeout(() => {
-            const footer = document.querySelector('footer') || document.querySelector('.footer');
-            if (footer && !document.querySelector('.page-load-time')) {
-              footer.appendChild(createLoadTimeElement());
-            }
-          }, 100);
-        });
-      }
-      
-      // 备用方案：DOMContentLoaded
-      document.addEventListener('DOMContentLoaded', function() {
-        setTimeout(function() {
-          if (!document.querySelector('.page-load-time')) {
-            const footer = document.querySelector('footer') || document.querySelector('.footer');
-            if (footer) {
-              footer.appendChild(createLoadTimeElement());
-            }
+      (function () {
+        if (window.__loadTimeInitialized) return;
+        window.__loadTimeInitialized = true;
+
+        function renderLoadTime(ms) {
+          const footer = document.querySelector('footer .info-container') || document.querySelector('footer') || document.querySelector('.footer');
+          if (!footer) return;
+          let el = document.querySelector('.page-load-time');
+          if (!el) {
+            el = document.createElement('div');
+            el.className = 'page-load-time';
+            footer.appendChild(el);
           }
-        }, 1000);
-      });
+          const sec = (Math.max(ms, 1) / 1000).toFixed(3);
+          el.textContent = `加载耗时 ${sec} s`;
+        }
+
+        window.addEventListener('load', function () {
+          const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          const ms = nav && nav.loadEventEnd > 0 ? nav.loadEventEnd : performance.now();
+          renderLoadTime(ms);
+        });
+
+        document.addEventListener('swup:contentReplaced', function () {
+          setTimeout(function () {
+            if (!document.querySelector('.page-load-time')) {
+              renderLoadTime(performance.now());
+            }
+          }, 80);
+        });
+      })();
       </script>
 # INJECT <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
