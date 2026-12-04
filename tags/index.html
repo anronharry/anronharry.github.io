@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Hexo Theme Redefine">
+    
+    <meta name="author" content="Ron">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set data attribute for CSS variables
+                root.setAttribute("data-theme", theme);
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes once DOM is ready
+            if (document.readyState !== "loading") {
+                document.body.classList.add(theme + "-mode");
+            } else {
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.body.classList.add(theme + "-mode");
+                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
+                });
+            }
+        })();
+    </script>
+    
+    <!-- Critical CSS to prevent flash -->
+    <style>
+        :root[data-theme="dark"] {
+            --background-color: #202124;
+            --background-color-transparent: rgba(32, 33, 36, 0.6);
+            --second-background-color: #2d2e32;
+            --third-background-color: #34353a;
+            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #ffffff;
+            --second-text-color: #eeeeee;
+            --third-text-color: #bebec6;
+            --fourth-text-color: #999999;
+            --default-text-color: #bebec6;
+            --invert-text-color: #373D3F;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(255, 255, 255, 0.08);
+            --shadow-color-2: rgba(255, 255, 255, 0.05);
+        }
+        
+        :root[data-theme="light"] {
+            --background-color: #fff;
+            --background-color-transparent: rgba(255, 255, 255, 0.6);
+            --second-background-color: #f8f8f8;
+            --third-background-color: #f2f2f2;
+            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #16171a;
+            --second-text-color: #2f3037;
+            --third-text-color: #5e5e5e;
+            --fourth-text-color: #eeeeee;
+            --default-text-color: #373D3F;
+            --invert-text-color: #bebec6;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(0, 0, 0, 0.08);
+            --shadow-color-2: rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+        
+        /* Apply body classes as soon as DOM is ready */
+        :root[data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+    </style>
+    
+    <!-- preconnect -->
+<!--- Seo Part-->
+    
+    <link rel="canonical" href="https://cakee.eu.org/tags/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+    
+        
+        <meta name="description" content="Ron 的个人博客，记录技术折腾与生活随笔。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="tags">
+<meta property="og:url" content="https://cakee.eu.org/tags/">
+<meta property="og:site_name" content="Ron Blog">
+<meta property="og:description" content="Ron 的个人博客，记录技术折腾与生活随笔。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cakee.eu.org/images/redefine-og.webp">
+<meta property="article:published_time" content="2025-06-14T15:26:00.000Z">
+<meta property="article:modified_time" content="2026-12-04T14:36:09.118Z">
+<meta property="article:author" content="Ron">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cakee.eu.org/images/redefine-og.webp">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/favicon.ico" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon.ico">
+    <meta name="theme-color" content="#ff002e">
+    <link rel="shortcut icon" href="/images/favicon.ico">
+    <!--- Page Info-->
+    
+    <title>
+        
+            标签 | Ron Blog
+        
+    </title>
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+
+    <!--- Inject Part-->
+    
+        
+            
+    
+            
+    
+            
+                
+                    <style>
+/* =========================================================
+   Swiss International Typographic Style (Grid & Hairlines)
+   ========================================================= */
+:root {
+  --swiss-paper: #fafafa;
+  --swiss-surface: #ffffff;
+  --swiss-ink: #27272a;
+  --swiss-muted: #52525b;
+  --swiss-line: rgba(39, 39, 42, 0.10);
+  --swiss-line-strong: rgba(39, 39, 42, 0.22);
+  --swiss-grid-major: rgba(39, 39, 42, 0.055);
+  --swiss-grid-minor: rgba(39, 39, 42, 0.025);
+  --swiss-red: #ff002e;
+}
+
+:root[data-theme="dark"],
+body.dark-mode,
+.dark {
+  --swiss-paper: #111214;
+  --swiss-surface: #17181c;
+  --swiss-ink: #f3f4f6;
+  --swiss-muted: #9ca3af;
+  --swiss-line: rgba(255, 255, 255, 0.10);
+  --swiss-line-strong: rgba(255, 255, 255, 0.22);
+  --swiss-grid-major: rgba(255, 255, 255, 0.05);
+  --swiss-grid-minor: rgba(255, 255, 255, 0.02);
+}
+
+/* 滚动条极简化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--swiss-line-strong);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--swiss-red);
+}
+
+/* 纯代码瑞士建筑网格背景（0 图片请求，自动适配深浅模式） */
+.home-banner-background {
+  background-color: var(--swiss-paper) !important;
+  background-image:
+    linear-gradient(to right, var(--swiss-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--swiss-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--swiss-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--swiss-grid-minor) 1px, transparent 1px) !important;
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px !important;
+  background-position: -1px -1px !important;
+  filter: none !important;
+  transform: none !important;
+}
+.home-banner-background img {
+  display: none !important;
+}
+
+/* 导航栏：全宽通栏磨砂 + 1px 底部分割线（兼容亮/暗实时切换） */
+.navbar-container {
+  background-color: rgba(250, 250, 250, 0.88) !important;
+  border-bottom: 1px solid var(--swiss-line) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+:root[data-theme="dark"] .navbar-container,
+body.dark-mode .navbar-container,
+html.dark .navbar-container {
+  background-color: rgba(17, 18, 20, 0.92) !important;
+}
+:root[data-theme="dark"] .page-number.current,
+body.dark-mode .page-number.current,
+html.dark .page-number.current {
+  color: #ffffff !important;
+}
+.navbar-container .navbar-content {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* 全局印刷选中态 */
+::selection {
+  background: var(--swiss-red);
+  color: #ffffff;
+}
+
+/* 首屏十字准星（保持主题原生 100vh 高度，避免内容被下方卡片遮挡） */
+.home-banner-container::before,
+.home-banner-container::after {
+  position: absolute;
+  font-family: 'GeistMono', ui-monospace, monospace;
+  font-size: 0.9rem;
+  color: var(--swiss-line-strong);
+  pointer-events: none;
+  line-height: 1;
+}
+.home-banner-container::before {
+  content: "+";
+  top: 5.25rem;
+  left: 1.5rem;
+}
+.home-banner-container::after {
+  content: "+";
+  top: 5.25rem;
+  right: 1.5rem;
+}
+
+/* 首屏排版：瑞士大字重 + 留白 + 红色基准线 */
+.home-banner-container .description,
+.navbar-container .logo-title {
+  color: var(--swiss-ink) !important;
+}
+.home-banner-container .description {
+  letter-spacing: -0.03em;
+  padding: 0 1.5rem;
+}
+.home-banner-container .description::before {
+  content: "INDEX // SWISS GRID";
+  display: block;
+  font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--swiss-red);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.home-banner-container #subtitle {
+  color: var(--swiss-muted);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* 修复右下角悬浮工具与首屏社交按钮重叠 */
+.home-banner-container .social-contacts {
+  border-radius: 9999px !important;
+  border: 1px solid var(--swiss-line-strong) !important;
+  background: var(--swiss-surface) !important;
+  box-shadow: none !important;
+  margin-right: 3.5rem;
+}
+.home-banner-container .fa-arrow-down {
+  color: var(--swiss-ink);
+}
+@media (max-width: 768px) {
+  .home-banner-container .social-contacts {
+    margin-right: 3.25rem;
+    padding: 0.5rem 0.9rem !important;
+  }
+}
+
+/* 卡片、侧边栏、分页：统一圆润弧度（外 16px / 内 10px）+ 1px 细线 + 充足留白 */
+.home-article-item,
+.sidebar-links,
+.sidebar-content,
+.article-content,
+.post-card,
+.archive-list-container,
+.category-list-container,
+.tag-list-container,
+.friends-link-container {
+  background-color: var(--swiss-surface) !important;
+  border: 1px solid var(--swiss-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.home-article-item:hover,
+.post-card:hover {
+  border-color: var(--swiss-red) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04) !important;
+}
+.home-article-item {
+  padding: 1.75rem !important;
+  margin-bottom: 1.25rem !important;
+}
+.home-article-thumbnail img,
+.home-article-cover img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px !important;
+  filter: saturate(0.82);
+  transition: filter 0.25s ease;
+}
+.home-article-item:hover .home-article-thumbnail img,
+.home-article-item:hover .home-article-cover img {
+  filter: saturate(1);
+}
+.home-article-meta-info,
+.article-meta-info,
+.page-load-time {
+  font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+/* 防止 "阅读全文 >" 换行 */
+.home-article-read-more,
+a[href] > .fa-angle-right {
+  white-space: nowrap;
+}
+
+/* 正文阅读体验（行距、细线分隔、图片边框、链接与引用） */
+.markdown-body p {
+  margin-bottom: 1.15em;
+}
+.markdown-body h2 {
+  padding-top: 1rem;
+  border-top: 1px solid var(--swiss-line);
+}
+.markdown-body blockquote {
+  border-left: 3px solid var(--swiss-red) !important;
+  background-color: var(--swiss-paper) !important;
+  border-radius: 0 10px 10px 0 !important;
+  padding: 0.85rem 1.15rem !important;
+}
+.markdown-body img {
+  border: 1px solid var(--swiss-line) !important;
+  border-radius: 10px !important;
+}
+.markdown-body a {
+  text-decoration: none !important;
+  border-bottom: 1px solid var(--swiss-line-strong);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.markdown-body a:hover {
+  color: var(--swiss-red) !important;
+  border-bottom-color: var(--swiss-red);
+}
+.markdown-body :not(pre) > code {
+  font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid var(--swiss-line);
+  border-radius: 6px !important;
+}
+
+/* Markdown 表格：仅作用于正文内容表格，排除代码块 figure.highlight */
+.markdown-body table:not(figure.highlight table) {
+  width: 100%;
+  border-collapse: collapse !important;
+  border: 1px solid var(--swiss-line-strong) !important;
+  margin: 1.5rem 0 !important;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.markdown-body table:not(figure.highlight table) th,
+.markdown-body table:not(figure.highlight table) td {
+  border: 1px solid var(--swiss-line) !important;
+  padding: 0.65rem 0.9rem !important;
+  text-align: left;
+}
+.markdown-body table:not(figure.highlight table) thead th {
+  background-color: var(--swiss-paper) !important;
+  border-bottom: 2px solid var(--swiss-line-strong) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.markdown-body table:not(figure.highlight table) tbody tr:hover {
+  background-color: var(--swiss-grid-minor);
+}
+
+/* 代码块：单层 1px 细边框 + 圆润弧度，内部表格与 pre 不重复加边框且撑满宽度 */
+figure.highlight,
+.code-container {
+  border-radius: 10px !important;
+  border: 1px solid var(--swiss-line) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+figure.highlight table {
+  width: 100% !important;
+  border: none !important;
+  margin: 0 !important;
+}
+figure.highlight td,
+figure.highlight pre {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Twikoo 评论区：统一为圆润网格线卡片 */
+.twikoo {
+  margin-top: 2rem;
+  padding: 1.75rem;
+  background: var(--swiss-surface) !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--swiss-line) !important;
+  box-shadow: none !important;
+}
+.twikoo .twikoo-comment-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--swiss-ink);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--swiss-line);
+}
+.twikoo .twikoo-input {
+  background: var(--swiss-paper) !important;
+  border: 1px solid var(--swiss-line-strong) !important;
+  border-radius: 10px !important;
+  padding: 0.75rem 0.9rem;
+  box-shadow: none !important;
+}
+.twikoo .twikoo-input:focus {
+  border-color: var(--swiss-red) !important;
+}
+.twikoo .twikoo-btn {
+  background: var(--swiss-ink) !important;
+  color: var(--swiss-surface) !important;
+  border: 1px solid var(--swiss-ink) !important;
+  border-radius: 9999px !important;
+  padding: 0.55rem 1.4rem;
+  font-weight: 500;
+  box-shadow: none !important;
+}
+.twikoo .twikoo-btn:hover {
+  background: var(--swiss-red) !important;
+  border-color: var(--swiss-red) !important;
+}
+.twikoo .twikoo-comment-item {
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 1rem 0 !important;
+  margin-bottom: 0.5rem !important;
+  border-left: none !important;
+  border-bottom: 1px solid var(--swiss-line) !important;
+  box-shadow: none !important;
+}
+
+/* 页脚：干净的瑞士排版收尾 */
+footer.footer {
+  border-top: 1px solid var(--swiss-line) !important;
+  background: var(--swiss-paper) !important;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+.swiss-colophon {
+  display: inline-block;
+  color: var(--swiss-ink);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--swiss-line-strong);
+  border-radius: 9999px;
+}
+.page-load-time {
+  text-align: center;
+  color: var(--third-text-color, var(--swiss-muted));
+  font-size: 0.875rem;
+  margin: 0.35rem 0 0;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+</style>
+
+                
+    
+            
+                
+                    <!-- Twikoo评论系统交互增强 -->
+<script data-swup-reload-script>
+document.addEventListener('DOMContentLoaded', function() {
+  // 等待Twikoo加载完成
+  const checkTwikoo = setInterval(() => {
+    if (document.querySelector('.twikoo')) {
+      clearInterval(checkTwikoo);
+      enhanceTwikoo();
+    }
+  }, 100);
+  
+  function enhanceTwikoo() {
+               // 添加评论数量显示
+     const commentTitle = document.querySelector('.twikoo-comment-title');
+     if (commentTitle) {
+       const commentCount = document.querySelectorAll('.twikoo-comment-item').length;
+       if (commentCount > 0) {
+         commentTitle.innerHTML += ` <span style="color: #93c5fd; font-size: 0.9rem;">(${commentCount})</span>`;
+       }
+     }
+    
+    // 添加评论输入框焦点效果
+    const inputs = document.querySelectorAll('.twikoo-input');
+    inputs.forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.style.transform = 'scale(1.02)';
+      });
+      
+      input.addEventListener('blur', function() {
+        this.parentElement.style.transform = 'scale(1)';
+      });
+    });
+    
+    // 添加评论提交成功提示
+    const submitBtn = document.querySelector('.twikoo-btn');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', function() {
+        setTimeout(() => {
+          if (this.textContent.includes('发送')) {
+            this.innerHTML = '<i class="fa fa-check"></i> 发送成功';
+            this.style.background = 'linear-gradient(45deg, #00b894, #00cec9)';
+            setTimeout(() => {
+              this.innerHTML = '发送';
+              this.style.background = 'linear-gradient(45deg, #667eea, #764ba2)';
+            }, 2000);
+          }
+        }, 1000);
+      });
+    }
+  }
+});
+</script>
+
+                
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+        
+<script src="/js/build/libs/anime.min.js"></script>
+
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"cakee.eu.org","root":"/","language":"zh-CN","path":"search.xml"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.8,"image_border_radius":"12px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["全性存真"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"atom-one-light","dark":"atom-one-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#ff002e","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":"Noto Sans SC","url":"https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"},"english":{"enable":false,"family":"Righteous","url":"https://fonts.loli.net/css2?family=Righteous&display=swap"},"title":{"enable":false,"family":"Righteous","url":"https://fonts.loli.net/css2?family=Righteous&display=swap"}},"content_max_width":"1000px","sidebar_width":"240px","hover":{"shadow":true,"scale":true},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":true,"custom_message":"Ron~ ~"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/redefine-og.webp","description":"Ron 的个人博客，记录技术折腾与生活随笔。"},"google_analytics":{"enable":false,"id":"G-HDKJFW7046"}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/green.webp","dark":"/images/black.webp"},"title":"Ron Blog","subtitle":{"text":["探索技术的边界","分享生活的美好","记录成长的足迹"],"hitokoto":{"enable":true,"show_author":true,"api":"https://v1.hitokoto.cn"},"typing_speed":80,"backing_speed":60,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#27272a","dark":"#e4e4e7"},"text_style":{"title_size":"4.5rem","subtitle_size":"1.35rem","line_height":1.25},"custom_font":{"enable":false,"family":"Righteous","url":"https://fonts.loli.net/css2?family=Righteous&display=swap"},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/","instagram":null,"zhihu":null,"twitter":null,"email":null},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":true,"type":"mini","audios":[{"name":"当爱已成往事","artist":"张国荣","url":"https://image.cakee.eu.org/%E5%BC%A0%E5%9B%BD%E8%8D%A3%20-%20%E5%BD%93%E7%88%B1%E5%B7%B2%E6%88%90%E5%BE%80%E4%BA%8B.mp3","cover":"/images/music1.webp","lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1"}},"version":"2.8.5","navbar":{"auto_hide":true,"color":{"left":"#fafafa","right":"#fafafa","transparency":88},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"归档":{"path":"/archives/","icon":"fa-regular fa-archive"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"友链":{"path":"/link/","icon":"fa-regular fa-link"}},"search":{"enable":true,"preload":false}},"page_templates":{"friends_column":3,"tags_style":"cloud"},"home":{"sidebar":{"enable":true,"position":"right","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2025/6/4 12:00:00"};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Ron Blog" type="application/atom+xml">
+    <link rel="preload" as="style" href="/css/style.css">
+</head>
+
+
+
+<body>
+	<div class="progress-bar-container">
+	
+	<span class="scroll-progress-bar"></span>
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<style>
+    :root {
+        --preloader-background-color: #fff;
+        --preloader-text-color: #000;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --preloader-background-color: #202124;
+            --preloader-text-color: #fff;
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root {
+            --preloader-background-color: #fff;
+            --preloader-text-color: #000;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .ml13 {
+            font-size: 2.6rem !important; /* Adjust this value as needed */
+        }
+    }
+
+    .preloader {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem; /* Tailwind 'gap-4' is 1rem */
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        padding: 12px;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh; /* 'h-screen' is 100% of the viewport height */
+        background-color: var(--preloader-background-color);
+        z-index: 1100; /* 'z-[1100]' sets the z-index */
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    .ml13 {
+        font-size: 3.2rem;
+        /* text-transform: uppercase; */
+        color: var(--preloader-text-color);
+        letter-spacing: -1px;
+        font-weight: 500;
+        font-family: 'Chillax-Variable', sans-serif;
+        text-align: center;
+    }
+
+    .ml13 .word {
+        display: inline-flex;
+        flex-wrap: wrap;
+        white-space: nowrap;
+    }
+
+    .ml13 .letter {
+        display: inline-block;
+        line-height: 1em;
+    }
+</style>
+
+<div class="preloader">
+    <h2 class="ml13">
+        Ron~ ~
+    </h2>
+    <script>
+        var textWrapper = document.querySelector('.ml13');
+        // Split text into words
+        var words = textWrapper.textContent.trim().split(' ');
+
+        // Clear the existing content
+        textWrapper.innerHTML = '';
+
+        // Wrap each word and its letters in spans
+        words.forEach(function(word) {
+            var wordSpan = document.createElement('span');
+            wordSpan.classList.add('word');
+            wordSpan.innerHTML = word.replace(/\S/g, "<span class='letter'>$&</span>");
+            textWrapper.appendChild(wordSpan);
+            textWrapper.appendChild(document.createTextNode(' ')); // Add space between words
+        });
+
+        var animation = anime.timeline({ loop: true })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [20, 0],
+                translateZ: 0,
+                opacity: [0, 1],
+                filter: ['blur(5px)', 'blur(0px)'],
+                easing: "easeOutExpo",
+                duration: 1200,
+                delay: (el, i) => 300 + 20 * i,
+            })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [0, -20],
+                opacity: [1, 0],
+                filter: ['blur(0px)', 'blur(5px)'],
+                easing: "easeInExpo",
+                duration: 1000,
+                delay: (el, i) => 15 * i,
+                complete: function() {
+                    hidePreloader();
+                }
+            }, '-=700');
+
+
+        let themeStatus = JSON.parse(localStorage.getItem('REDEFINE-THEME-STATUS'))?.isDark;
+
+        // If the theme status is not found in local storage, check the preferred color scheme
+        if (themeStatus === undefined || themeStatus === null) {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                themeStatus = 'dark';
+            } else {
+                themeStatus = 'light';
+            }
+        }
+
+        // Now you can use the themeStatus variable in your code
+        if (themeStatus) {
+            document.documentElement.style.setProperty('--preloader-background-color', '#202124');
+            document.documentElement.style.setProperty('--preloader-text-color', '#fff');
+        } else {
+            document.documentElement.style.setProperty('--preloader-background-color', '#fff');
+            document.documentElement.style.setProperty('--preloader-text-color', '#000');
+        }
+
+        window.addEventListener('load', function () {
+            setTimeout(hidePreloader, 5000); // Call hidePreloader after 5000 milliseconds if not already called by animation
+        });
+
+        
+        (function(){
+            var root = document.documentElement;
+            function syncThemeAttr(){
+                var isDark = root.classList.contains('dark') || (document.body && document.body.classList.contains('dark-mode'));
+                root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+                if (isDark) {
+                    root.style.setProperty('--preloader-background-color', '#111214');
+                    root.style.setProperty('--preloader-text-color', '#f3f4f6');
+                } else {
+                    root.style.setProperty('--preloader-background-color', '#fafafa');
+                    root.style.setProperty('--preloader-text-color', '#111111');
+                }
+            }
+            syncThemeAttr();
+            new MutationObserver(syncThemeAttr).observe(root, { attributes: true, attributeFilter: ['class'] });
+        })();
+        var __preloaderHidden = false;
+        function __fastHidePreloader() {
+            if (__preloaderHidden) return;
+            __preloaderHidden = true;
+            hidePreloader();
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () { setTimeout(__fastHidePreloader, 350); });
+        } else {
+            setTimeout(__fastHidePreloader, 350);
+        }
+        setTimeout(__fastHidePreloader, 800);
+        function hidePreloader() {
+            var preloader = document.querySelector('.preloader');
+            preloader.style.opacity = '0';
+            setTimeout(function () {
+                preloader.style.display = 'none';
+            }, 200);
+        }
+    </script>
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                Ron Blog
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    首页
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/archives/"
+                                        >
+                                    <i class="fa-regular fa-archive fa-fw"></i>
+                                    归档
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/categories/"
+                                        >
+                                    <i class="fa-regular fa-folder fa-fw"></i>
+                                    分类
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="active"
+                                   href="/tags/"
+                                        >
+                                    <i class="fa-regular fa-tags fa-fw"></i>
+                                    标签
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/link/"
+                                        >
+                                    <i class="fa-regular fa-link fa-fw"></i>
+                                    友链
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                    
+                        <li class="navbar-item search search-popup-trigger">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                <div class="icon-item cursor-pointer" title="切换深浅模式" onclick="document.querySelector('.tool-dark-light-toggle')?.click()">
+                    <i class="fa-regular fa-circle-half-stroke"></i>
+                </div>
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                首页
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/archives/"
+                        >
+                            <span>
+                                归档
+                            </span>
+                            
+                                <i class="fa-regular fa-archive fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/categories/"
+                        >
+                            <span>
+                                分类
+                            </span>
+                            
+                                <i class="fa-regular fa-folder fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full active"
+                           href="/tags/"
+                        >
+                            <span>
+                                标签
+                            </span>
+                            
+                                <i class="fa-regular fa-tags fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/link/"
+                        >
+                            <span>
+                                友链
+                            </span>
+                            
+                                <i class="fa-regular fa-link fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+
+            
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="label text-third-text-color text-sm">标签</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="label text-third-text-color text-sm">分类</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">4</div>
+        <div class="label text-third-text-color text-sm">文章</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="page-template-container">
+	
+
+	
+	
+	<h1 class="page-title-header">
+		tags
+	</h1>
+
+	
+	<div class="tagcloud-content">
+		<a href="/tags/HTML/" style="font-size: 1rem;">HTML</a> <a href="/tags/Markdown/" style="font-size: 1rem;">Markdown</a> <a href="/tags/%E5%B7%A5%E5%85%B7/" style="font-size: 1rem;">工具</a>
+	</div>
+
+	
+
+
+	
+
+	<div class="page-template-content markdown-body">
+		
+
+		
+	</div>
+
+	<div class="page-template-comments">
+		
+	</div>
+</div>
+
+<div class="paginator">
+	
+</div>
+  
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+            <div class="customize-info my-1"><span class="swiss-colophon">黑云翻墨未遮山，白雨跳珠乱入船。</span></div>
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2025</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-square" style="color: #ff002e; font-size: 0.7em;"></i>&nbsp;&nbsp;<a href="/">Ron</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        共撰写了 4 篇文章
+                    </span>
+                    
+                        <span>
+                            共 3.4k 字
+                        </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">访问人数</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">总访问量</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.8.5</a></span>
+        </div>
+        
+        
+            <div class="tabular-nums">
+                博客已运行 <span id="runtime_days"></span> 天 <span id="runtime_hours"></span> 小时 <span id="runtime_minutes"></span> 分钟 <span id="runtime_seconds"></span> 秒
+            </div>
+        
+        
+            
+                
+        
+                
+        
+                
+
+                    
+                        <!-- 页面加载速度检测 - 兼容 SWUP -->
+<script data-swup-reload-script>
+(function () {
+  if (window.__loadTimeInitialized) return;
+  window.__loadTimeInitialized = true;
+
+  function renderLoadTime(ms) {
+    const footer = document.querySelector('footer .info-container') || document.querySelector('footer') || document.querySelector('.footer');
+    if (!footer) return;
+    let el = document.querySelector('.page-load-time');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'page-load-time';
+      footer.appendChild(el);
+    }
+    const sec = (Math.max(ms, 1) / 1000).toFixed(3);
+    el.textContent = `加载耗时 ${sec} s`;
+  }
+
+  window.addEventListener('load', function () {
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const ms = nav && nav.loadEventEnd > 0 ? nav.loadEventEnd : performance.now();
+    renderLoadTime(ms);
+  });
+
+  document.addEventListener('swup:contentReplaced', function () {
+    setTimeout(function () {
+      if (!document.querySelector('.page-load-time')) {
+        renderLoadTime(performance.now());
+      }
+    }, 80);
+  });
+})();
+</script>
+
+                    
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+		<li class="right-bottom-tools tool-aplayer flex justify-center items-center">
+
+		</li>
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container">
+	<img src="">
+</div>
+
+	
+	<div class="search-pop-overlay">
+	<div class="popup search-popup">
+		<div class="search-header">
+			<span class="search-input-field-pre">
+				<i class="fa-solid fa-keyboard"></i>
+			</span>
+			<div class="search-input-container">
+				<input autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="站内搜索您需要的内容..." spellcheck="false" type="search" class="search-input">
+			</div>
+			<span class="popup-btn-close">
+				<i class="fa-solid fa-times"></i>
+			</span>
+		</div>
+		<div id="search-result">
+			<div id="no-result">
+				<i class="fa-solid fa-spinner fa-spin-pulse fa-5x fa-fw"></i>
+			</div>
+		</div>
+	</div>
+</div>
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+	
+<script src="/js/build/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/build/utils.js" type="module"></script>
+
+<script src="/js/build/main.js" type="module"></script>
+
+<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/build/layouts/categoryList.js" type="module"></script>
+
+
+
+    
+<script src="/js/build/tools/localSearch.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/build/tools/codeBlock.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/build/layouts/lazyload.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/build/tools/runtime.js"></script>
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
+
+
+
+
+
+
+
+
+
+
+
+    
+<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+<script src="/js/build/layouts/essays.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+
+	
+	<div id="aplayer"></div>
+
+<script src="/js/build/libs/APlayer.min.js"></script>
+
+
+<script src="/js/build/plugins/aplayer.js"></script>
+
+
+	
+</body>
+
+</html>
