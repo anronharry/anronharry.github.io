@@ -17,7 +17,7 @@ info:
   # Author name
   author: Ron
   # Site URL
-  url: https://blog.ronharry.xin/
+  url: https://cakee.eu.org
 # BASIC INFORMATION <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 
@@ -52,19 +52,19 @@ global:
   fonts:
     # Chinese fonts
     chinese: 
-      enable: true # Whether to enable custom chinese fonts
-      family: Ma Shan Zheng # Font family
-      url: https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap # Font URL to CSS file
+      enable: false # Avoid blocking/heavy CJK webfont; use local Geist + system fonts
+      family: Noto Sans SC # Font family
+      url: https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap # Font URL to CSS file
     # English fonts
     english: 
-      enable: true # Whether to enable custom english fonts
+      enable: false # Zero external fonts; use local Geist/Chillax
       family: Righteous # Font family
-      url: https://fonts.googleapis.com/css2?family=Righteous&display=swap # Font URL to CSS file
+      url: https://fonts.loli.net/css2?family=Righteous&display=swap # Font URL to CSS file
     # Custom title fonts (navbar, sidebar)
     title:
-      enable: true # Whether to enable custom title fonts
+      enable: false # Zero external fonts; use local Geist/Chillax
       family: Righteous # Font family
-      url: https://fonts.googleapis.com/css2?family=Righteous&display=swap # Font URL to CSS file
+      url: https://fonts.loli.net/css2?family=Righteous&display=swap # Font URL to CSS file
   # Content max width
   content_max_width: 1000px
   # Sidebar width
@@ -79,7 +79,7 @@ global:
     percentage: true # percentage
   # Website counter
   website_counter:
-    url: https://vercount.one/js # counter API URL (no need to change)
+    url: https://cn.vercount.one/js # counter API URL (no need to change)
     enable: true # enable website counter or not
     site_pv: true # site page view
     site_uv: true # site unique visitor
@@ -94,10 +94,10 @@ global:
   open_graph:
     enable: true
     image: /images/redefine-og.webp  # default og:image
-    description: Hexo Theme Redefine, Redefine Your Hexo Journey.
-  # Google Analytics
+    description: Ron 的个人博客，记录技术折腾与生活随笔。
+  # Google Analytics (theme injects gtag.js synchronously in <head>, blocking render in CN)
   google_analytics:
-    enable: true # Whether to enable Google Analytics
+    enable: false # Whether to enable Google Analytics
     id: G-HDKJFW7046 # Google Analytics Measurement ID
 # SITE CUSTOMIZATION <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
     
@@ -126,7 +126,7 @@ home_banner:
   # Home banner image
   image: 
     light: /images/green.webp # light mode
-    dark: https://image.cakee.eu.org/pexels-ahmetyuksek-30882618.jpg # dark mode
+    dark: /images/black.webp # dark mode
   # Home banner title
   title: Ron Blog
   # Home banner subtitle
@@ -144,24 +144,24 @@ home_banner:
     smart_backspace: true # Whether to smart backspace
   # Color of home banner text
   text_color: 
-    light: "#ffffff" # light mode
-    dark: "#ffffff" # dark mode
+    light: "#111111" # light mode (Swiss ink)
+    dark: "#f3f4f6" # dark mode
   # Specific style of the text
   text_style: 
-    # Title font size
-    title_size: 6rem
+    # Title font size (numeric rem required by Stylus)
+    title_size: 4.5rem
     # Subtitle font size
-    subtitle_size: 2.7rem
+    subtitle_size: 1.35rem
     # Line height between title and subtitle
-    line_height: 1.2
+    line_height: 1.25
   # Home banner custom font
   custom_font: 
     # Whether to enable custom font
-    enable: true
+    enable: false
     # Font family
     family: Righteous
     # URL to font CSS file
-    url: https://fonts.googleapis.com/css2?family=Righteous&display=swap
+    url: https://fonts.loli.net/css2?family=Righteous&display=swap
   # Home banner social links
   social_links:
     # Whether to enable
@@ -190,9 +190,9 @@ navbar:
   auto_hide: true
   # Navbar background color
   color:
-    left: "#c4fe90" #left side 
-    right: "#cffef6"  #right side
-    transparency: 65 #percent (10-99)
+    left: "#fafafa" #left side 
+    right: "#fafafa"  #right side
+    transparency: 88 #percent (10-99)
   # Navbar width (usually no need to modify)
   width:
     home: 1200px #home page
@@ -202,10 +202,18 @@ navbar:
     Home: 
       path: /
       icon: fa-regular fa-house # can be empty
-    
+    归档:
+      path: /archives/
+      icon: fa-regular fa-archive
+    分类:
+      path: /categories/
+      icon: fa-regular fa-folder
+    标签:
+      path: /tags/
+      icon: fa-regular fa-tags
     友链:
       path: /link/
-      icon: fa-regular fa-house
+      icon: fa-regular fa-link
     # Archives: 
     #   path: /archives 
     #   icon: fa-regular fa-archive # can be empty
@@ -277,8 +285,8 @@ articles:
   # Set the styles of the article
   style:
     font_size: 16px # Font size
-    line_height: 1.5 # Line height
-    image_border_radius: 12px # image border radius
+    line_height: 1.8 # Line height (comfortable Chinese reading rhythm)
+    image_border_radius: 12px # image border radius (unified rounded corners)
     image_alignment: center # image alignment. left, center
     image_caption: false # Whether to display image caption
     link_icon: true # Whether to display link icon
@@ -307,7 +315,7 @@ articles:
     style: mac # mac | simple
     highlight_theme: # Color scheme for highlightjs code highlighting. For preview, see https://highlightjs.org/examples
       light: atom-one-light # light mode theme, support: github, atom-one-light, default
-      dark: atom-one-light # dark mode theme, support: github-dark, monokai-sublime, vs2015, night-owl, atom-one-dark, nord, tokyo-night-dark, a11y-dark, agate
+      dark: atom-one-dark # dark mode theme, support: github-dark, monokai-sublime, vs2015, night-owl, atom-one-dark, nord, tokyo-night-dark, a11y-dark, agate
     font: # Custom font
       enable: false # Whether to enable
       family: # Font family
@@ -393,15 +401,15 @@ comment:
 # Docs: https://redefine-docs.ohevan.com/footer
 footer:
   # Show website running time
-  runtime: false # show website running time or not
+  runtime: true # show website running time or not
   # Icon in footer, write fontawesome icon code here
-  icon: '<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #5dd539"></i>'
+  icon: '<i class="fa-solid fa-square" style="color: #ff002e; font-size: 0.7em;"></i>'
   # The start time of the website, format: YYYY/MM/DD HH:mm:ss
   start: 2025/6/4 12:00:00
   # Site statistics
   statistics: true # show site statistics or not (total articles, total words)
   # Footer message
-  customize: <span class="footer-text">黑云翻墨未遮山，白雨跳珠乱入船。<span class="top-line-left"></span><span class="top-line-right"></span><span class="bottom-line-left"></span><span class="bottom-line-right"></span></span>
+  customize: <span class="swiss-colophon">黑云翻墨未遮山，白雨跳珠乱入船。</span>
   # ICP record number. See https://beian.miit.gov.cn/
   icp:
     enable: false # Whether to enable
@@ -419,380 +427,354 @@ inject:
   head: 
     - |
       <style>
-      /* 自定义滚动条 */
+      /* =========================================================
+         Swiss International Typographic Style (Grid & Hairlines)
+         ========================================================= */
+      :root {
+        --swiss-paper: #fafafa;
+        --swiss-surface: #ffffff;
+        --swiss-ink: #111111;
+        --swiss-muted: #555555;
+        --swiss-line: rgba(17, 17, 17, 0.10);
+        --swiss-line-strong: rgba(17, 17, 17, 0.22);
+        --swiss-grid-major: rgba(17, 17, 17, 0.055);
+        --swiss-grid-minor: rgba(17, 17, 17, 0.025);
+        --swiss-red: #ff002e;
+      }
+
+      :root[data-theme="dark"],
+      body.dark-mode,
+      .dark {
+        --swiss-paper: #111214;
+        --swiss-surface: #17181c;
+        --swiss-ink: #f3f4f6;
+        --swiss-muted: #9ca3af;
+        --swiss-line: rgba(255, 255, 255, 0.10);
+        --swiss-line-strong: rgba(255, 255, 255, 0.22);
+        --swiss-grid-major: rgba(255, 255, 255, 0.05);
+        --swiss-grid-minor: rgba(255, 255, 255, 0.02);
+      }
+
+      /* 滚动条极简化 */
       ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
+        width: 6px;
+        height: 6px;
       }
       ::-webkit-scrollbar-thumb {
-        background: linear-gradient(45deg, #667eea, #764ba2);
-        border-radius: 10px;
+        background: var(--swiss-line-strong);
+        border-radius: 0;
       }
-      
-      /* 优化卡片阴影 */
-      .post-card {
-        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        transition: all 0.3s ease;
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--swiss-red);
       }
-      .post-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+
+      /* 纯代码瑞士建筑网格背景（0 图片请求，自动适配深浅模式） */
+      .home-banner-background {
+        background-color: var(--swiss-paper) !important;
+        background-image:
+          linear-gradient(to right, var(--swiss-grid-major) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--swiss-grid-major) 1px, transparent 1px),
+          linear-gradient(to right, var(--swiss-grid-minor) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--swiss-grid-minor) 1px, transparent 1px) !important;
+        background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px !important;
+        background-position: -1px -1px !important;
+        filter: none !important;
+        transform: none !important;
       }
-      
-      /* 优化代码块 */
-      pre {
-        border-radius: 12px !important;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      .home-banner-background img {
+        display: none !important;
       }
-      </style>
-    - |
-      <!-- 添加页面加载动画 - 兼容 SWUP -->
-      <script>
-      // 页面初始加载动画
-      document.addEventListener('DOMContentLoaded', function() {
-        if (!document.body.classList.contains('swup-transition')) {
-          document.body.style.opacity = '0';
-          document.body.style.transition = 'opacity 0.3s ease';
-          setTimeout(() => {
-            document.body.style.opacity = '1';
-          }, 100);
+
+      /* 导航栏：全宽通栏磨砂 + 1px 底部分割线（兼容亮/暗实时切换） */
+      .navbar-container {
+        background-color: rgba(250, 250, 250, 0.88) !important;
+        border-bottom: 1px solid var(--swiss-line) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      :root[data-theme="dark"] .navbar-container,
+      body.dark-mode .navbar-container,
+      html.dark .navbar-container {
+        background-color: rgba(17, 18, 20, 0.92) !important;
+      }
+      :root[data-theme="dark"] .page-number.current,
+      body.dark-mode .page-number.current,
+      html.dark .page-number.current {
+        color: #ffffff !important;
+      }
+      .navbar-container .navbar-content {
+        background: transparent !important;
+        background-image: none !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      /* 全局印刷选中态 */
+      ::selection {
+        background: var(--swiss-red);
+        color: #ffffff;
+      }
+
+      /* 首屏十字准星（保持主题原生 100vh 高度，避免内容被下方卡片遮挡） */
+      .home-banner-container::before,
+      .home-banner-container::after {
+        position: absolute;
+        font-family: 'GeistMono', ui-monospace, monospace;
+        font-size: 0.9rem;
+        color: var(--swiss-line-strong);
+        pointer-events: none;
+        line-height: 1;
+      }
+      .home-banner-container::before {
+        content: "+";
+        top: 5.25rem;
+        left: 1.5rem;
+      }
+      .home-banner-container::after {
+        content: "+";
+        top: 5.25rem;
+        right: 1.5rem;
+      }
+
+      /* 首屏排版：瑞士大字重 + 留白 + 红色基准线 */
+      .home-banner-container .description {
+        letter-spacing: -0.03em;
+        padding: 0 1.5rem;
+      }
+      .home-banner-container .description::before {
+        content: "INDEX // SWISS GRID";
+        display: block;
+        font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        color: var(--swiss-red);
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      .home-banner-container #subtitle {
+        color: var(--swiss-muted);
+        font-style: normal;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+      }
+
+      /* 修复右下角悬浮工具与首屏社交按钮重叠 */
+      .home-banner-container .social-contacts {
+        border-radius: 9999px !important;
+        border: 1px solid var(--swiss-line-strong) !important;
+        background: var(--swiss-surface) !important;
+        box-shadow: none !important;
+        margin-right: 3.5rem;
+      }
+      .home-banner-container .fa-arrow-down {
+        color: var(--swiss-ink);
+      }
+      @media (max-width: 768px) {
+        .home-banner-container .social-contacts {
+          margin-right: 3.25rem;
+          padding: 0.5rem 0.9rem !important;
         }
-      });
-      
-      // 兼容 SWUP 单页应用
-      if (typeof swup !== 'undefined') {
-        swup.hooks.on('page:view', function() {
-          // 页面切换完成后的淡入效果
-          document.body.style.opacity = '0';
-          setTimeout(() => {
-            document.body.style.opacity = '1';
-          }, 50);
-        });
       }
-      </script>
-    - |
-      <!-- Twikoo评论系统美化样式 -->
-      <style>
-      /* Twikoo评论区域美化 */
+
+      /* 卡片、侧边栏、分页：统一圆润弧度（外 16px / 内 10px）+ 1px 细线 + 充足留白 */
+      .home-article-item,
+      .sidebar-links,
+      .sidebar-content,
+      .article-content,
+      .post-card,
+      .archive-list-container,
+      .category-list-container,
+      .tag-list-container,
+      .friends-link-container {
+        background-color: var(--swiss-surface) !important;
+        border: 1px solid var(--swiss-line) !important;
+        border-radius: 16px !important;
+        box-shadow: none !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+      }
+      .home-article-item:hover,
+      .post-card:hover {
+        border-color: var(--swiss-red) !important;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04) !important;
+      }
+      .home-article-item {
+        padding: 1.75rem !important;
+        margin-bottom: 1.25rem !important;
+      }
+      .home-article-thumbnail img,
+      .home-article-cover img {
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-radius: 10px !important;
+        filter: saturate(0.82);
+        transition: filter 0.25s ease;
+      }
+      .home-article-item:hover .home-article-thumbnail img,
+      .home-article-item:hover .home-article-cover img {
+        filter: saturate(1);
+      }
+      .home-article-meta-info,
+      .article-meta-info,
+      .page-load-time {
+        font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      /* 防止 "阅读全文 >" 换行 */
+      .home-article-read-more,
+      a[href] > .fa-angle-right {
+        white-space: nowrap;
+      }
+
+      /* 正文阅读体验（行距、细线分隔、图片边框、链接与引用） */
+      .markdown-body p {
+        margin-bottom: 1.15em;
+      }
+      .markdown-body h2 {
+        padding-top: 1rem;
+        border-top: 1px solid var(--swiss-line);
+      }
+      .markdown-body blockquote {
+        border-left: 3px solid var(--swiss-red) !important;
+        background-color: var(--swiss-paper) !important;
+        border-radius: 0 10px 10px 0 !important;
+        padding: 0.85rem 1.15rem !important;
+      }
+      .markdown-body img {
+        border: 1px solid var(--swiss-line) !important;
+        border-radius: 10px !important;
+      }
+      .markdown-body a {
+        text-decoration: none !important;
+        border-bottom: 1px solid var(--swiss-line-strong);
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+      .markdown-body a:hover {
+        color: var(--swiss-red) !important;
+        border-bottom-color: var(--swiss-red);
+      }
+      .markdown-body :not(pre) > code {
+        font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        border: 1px solid var(--swiss-line);
+        border-radius: 6px !important;
+      }
+
+      /* Markdown 表格：仅作用于正文内容表格，排除代码块 figure.highlight */
+      .markdown-body table:not(figure.highlight table) {
+        width: 100%;
+        border-collapse: collapse !important;
+        border: 1px solid var(--swiss-line-strong) !important;
+        margin: 1.5rem 0 !important;
+        font-size: 0.92rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .markdown-body table:not(figure.highlight table) th,
+      .markdown-body table:not(figure.highlight table) td {
+        border: 1px solid var(--swiss-line) !important;
+        padding: 0.65rem 0.9rem !important;
+        text-align: left;
+      }
+      .markdown-body table:not(figure.highlight table) thead th {
+        background-color: var(--swiss-paper) !important;
+        border-bottom: 2px solid var(--swiss-line-strong) !important;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .markdown-body table:not(figure.highlight table) tbody tr:hover {
+        background-color: var(--swiss-grid-minor);
+      }
+
+      /* 代码块：单层 1px 细边框 + 圆润弧度，内部表格与 pre 不重复加边框且撑满宽度 */
+      figure.highlight,
+      .code-container {
+        border-radius: 10px !important;
+        border: 1px solid var(--swiss-line) !important;
+        box-shadow: none !important;
+        overflow: hidden;
+      }
+      figure.highlight table {
+        width: 100% !important;
+        border: none !important;
+        margin: 0 !important;
+      }
+      figure.highlight td,
+      figure.highlight pre {
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      /* Twikoo 评论区：统一为圆润网格线卡片 */
       .twikoo {
         margin-top: 2rem;
-        padding: 2rem;
-        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-        border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-        border: 1px solid rgba(255,255,255,0.3);
+        padding: 1.75rem;
+        background: var(--swiss-surface) !important;
+        border-radius: 16px !important;
+        border: 1px solid var(--swiss-line) !important;
+        box-shadow: none !important;
       }
-      
-      /* 评论标题美化 */
       .twikoo .twikoo-comment-title {
-        font-size: 1.5rem;
+        font-size: 1.15rem;
         font-weight: 600;
-        color: #475569;
-        margin-bottom: 1.5rem;
-        text-align: center;
-        position: relative;
-        padding-bottom: 0.5rem;
+        letter-spacing: 0.04em;
+        color: var(--swiss-ink);
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.6rem;
+        border-bottom: 1px solid var(--swiss-line);
       }
-      
-      .twikoo .twikoo-comment-title::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 60px;
-        height: 3px;
-        background: linear-gradient(45deg, #93c5fd, #a78bfa);
-        border-radius: 2px;
-      }
-      
-      /* 评论输入框美化 */
       .twikoo .twikoo-input {
-        background: rgba(255,255,255,0.95);
-        border: 2px solid rgba(147, 197, 253, 0.3);
-        border-radius: 15px;
-        padding: 1rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        background: var(--swiss-paper) !important;
+        border: 1px solid var(--swiss-line-strong) !important;
+        border-radius: 10px !important;
+        padding: 0.75rem 0.9rem;
+        box-shadow: none !important;
       }
-      
       .twikoo .twikoo-input:focus {
-        border-color: #93c5fd;
-        box-shadow: 0 0 20px rgba(147, 197, 253, 0.25);
-        transform: translateY(-2px);
+        border-color: var(--swiss-red) !important;
       }
-      
-      /* 评论按钮美化 */
       .twikoo .twikoo-btn {
-        background: linear-gradient(45deg, #93c5fd, #a78bfa);
-        border: none;
-        border-radius: 25px;
-        color: white;
-        padding: 0.8rem 2rem;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(147, 197, 253, 0.3);
+        background: var(--swiss-ink) !important;
+        color: var(--swiss-surface) !important;
+        border: 1px solid var(--swiss-ink) !important;
+        border-radius: 9999px !important;
+        padding: 0.55rem 1.4rem;
+        font-weight: 500;
+        box-shadow: none !important;
       }
-      
       .twikoo .twikoo-btn:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 25px rgba(147, 197, 253, 0.4);
+        background: var(--swiss-red) !important;
+        border-color: var(--swiss-red) !important;
       }
-      
-      /* 评论列表美化 */
-      .twikoo .twikoo-comment-list {
-        margin-top: 2rem;
-      }
-      
       .twikoo .twikoo-comment-item {
-        background: rgba(255,255,255,0.9);
-        border-radius: 15px;
-        padding: 1.5rem;
-        margin-bottom: 1rem;
-        border-left: 4px solid #93c5fd;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        background: transparent !important;
+        border-radius: 0 !important;
+        padding: 1rem 0 !important;
+        margin-bottom: 0.5rem !important;
+        border-left: none !important;
+        border-bottom: 1px solid var(--swiss-line) !important;
+        box-shadow: none !important;
       }
-      
-      .twikoo .twikoo-comment-item:hover {
-        transform: translateX(5px);
-        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+
+      /* 页脚：干净的瑞士排版收尾 */
+      footer.footer {
+        border-top: 1px solid var(--swiss-line) !important;
+        background: var(--swiss-paper) !important;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
       }
-      
-      /* 评论头像美化 */
-      .twikoo .twikoo-avatar {
-        border-radius: 50%;
-        border: 3px solid #93c5fd;
-        box-shadow: 0 4px 15px rgba(147, 197, 253, 0.25);
-        transition: all 0.3s ease;
-      }
-      
-      .twikoo .twikoo-avatar:hover {
-        transform: scale(1.1);
-        border-color: #a78bfa;
-      }
-      
-      /* 评论内容美化 */
-      .twikoo .twikoo-content {
-        color: #475569;
-        line-height: 1.6;
-        font-size: 0.95rem;
-      }
-      
-      /* 评论时间美化 */
-      .twikoo .twikoo-time {
-        color: #94a3b8;
-        font-size: 0.85rem;
-        font-style: italic;
-      }
-      
-      /* 评论回复按钮美化 */
-      .twikoo .twikoo-reply-btn {
-        background: linear-gradient(45deg, #b3d9ff, #7dd3fc);
-        border: none;
-        border-radius: 20px;
-        color: white;
-        padding: 0.5rem 1.5rem;
-        font-size: 0.9rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 3px 10px rgba(179, 217, 255, 0.3);
-      }
-      
-      .twikoo .twikoo-reply-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(179, 217, 255, 0.4);
-      }
-      
-      /* 评论分页美化 */
-      .twikoo .twikoo-pagination {
-        margin-top: 2rem;
-        text-align: center;
-      }
-      
-      .twikoo .twikoo-pagination a {
-        background: rgba(255,255,255,0.95);
-        border: 2px solid rgba(147, 197, 253, 0.3);
-        border-radius: 10px;
-        padding: 0.5rem 1rem;
-        margin: 0 0.3rem;
-        color: #93c5fd;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      }
-      
-      .twikoo .twikoo-pagination a:hover,
-      .twikoo .twikoo-pagination a.active {
-        background: #93c5fd;
-        color: white;
-        border-color: #93c5fd;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 15px rgba(147, 197, 253, 0.3);
-      }
-      
-      /* 评论加载动画 */
-      .twikoo .twikoo-loading {
-        text-align: center;
-        padding: 2rem;
-        color: #93c5fd;
-        font-size: 1.1rem;
-      }
-      
-      .twikoo .twikoo-loading::before {
-        content: '💬';
-        display: block;
-        font-size: 2rem;
-        margin-bottom: 1rem;
-        animation: bounce 1s infinite;
-      }
-      
-      @keyframes bounce {
-        0%, 20%, 50%, 80%, 100% {
-          transform: translateY(0);
-        }
-        40% {
-          transform: translateY(-10px);
-        }
-        60% {
-          transform: translateY(-5px);
-        }
-      }
-      
-      /* 响应式设计 */
-      @media (max-width: 768px) {
-        .twikoo {
-          padding: 1rem;
-          margin-top: 1rem;
-        }
-        
-        .twikoo .twikoo-comment-title {
-          font-size: 1.3rem;
-        }
-        
-        .twikoo .twikoo-input {
-          padding: 0.8rem;
-        }
-        
-        .twikoo .twikoo-btn {
-          padding: 0.7rem 1.5rem;
-          font-size: 0.9rem;
-        }
-      }
-      
-      /* 页脚文本分段式边框样式 */
-      .footer-text {
-        position: relative;
+      .swiss-colophon {
         display: inline-block;
-        color: #1a2b5b;
-        font-weight: 600;
-        padding: 0.15rem 0.8rem;
-        background: transparent;
-        transition: all 0.3s ease;
-        cursor: pointer;
-        margin: 0.2rem 0;
+        color: var(--swiss-ink);
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        padding: 0.25rem 0.9rem;
+        border: 1px solid var(--swiss-line-strong);
+        border-radius: 9999px;
       }
-      
-      /* 使用伪元素创建分段式边框 */
-      .footer-text::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 20px;
-        height: 100%;
-        border: 2px solid #1a2b5b;
-        border-right: none;
-        border-radius: 25px 0 0 25px;
-      }
-      
-      .footer-text::after {
-        content: '';
-        position: absolute;
-        right: 0;
-        top: 0;
-        width: 20px;
-        height: 100%;
-        border: 2px solid #1a2b5b;
-        border-left: none;
-        border-radius: 0 25px 25px 0;
-      }
-      
-      /* 顶部水平线段 - 左侧 */
-      .footer-text .top-line-left {
-        position: absolute;
-        left: 20px;
-        top: 0;
-        width: 30px;
-        height: 2px;
-        background: #1a2b5b;
-      }
-      
-      /* 顶部水平线段 - 右侧 */
-      .footer-text .top-line-right {
-        position: absolute;
-        right: 20px;
-        top: 0;
-        width: 30px;
-        height: 2px;
-        background: #1a2b5b;
-      }
-      
-      /* 底部水平线段 - 左侧 */
-      .footer-text .bottom-line-left {
-        position: absolute;
-        left: 20px;
-        bottom: 0;
-        width: 30px;
-        height: 2px;
-        background: #1a2b5b;
-      }
-      
-      /* 底部水平线段 - 右侧 */
-      .footer-text .bottom-line-right {
-        position: absolute;
-        right: 20px;
-        bottom: 0;
-        width: 30px;
-        height: 2px;
-        background: #1a2b5b;
-      }
-      
-      /* 移除悬停效果，保持静态显示 */
-      
-      /* 页脚文本响应式设计 */
-      @media (max-width: 768px) {
-        .footer-text {
-          padding: 0.15rem 0.8rem;
-          font-size: 0.9rem;
-        }
-      }
-      
-      /* 页面加载时间样式 - 与访问人数信息保持一致 */
       .page-load-time {
         text-align: center;
-        color: #666;
-        font-size: 0.9rem;
-        margin-top: 0.1rem;
-        margin-bottom: 0.1rem;
-        padding: 0.1rem 0;
-        font-family: inherit;
-        background: transparent;
-        border: none;
-        line-height: 1.2;
-      }
-      
-      /* 优化页脚整体间距 */
-      footer {
-        padding-bottom: 1rem;
-      }
-      
-      /* 减少页脚各元素之间的间距 */
-      footer > div {
-        margin-bottom: 0.3rem;
-      }
-      
-      footer > div:last-child {
-        margin-bottom: 0;
+        color: var(--swiss-muted);
+        font-size: 0.85rem;
+        margin: 0.25rem 0 0;
+        font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
       }
       </style>
     - |
@@ -871,20 +853,6 @@ inject:
         loadTimeElement.className = 'page-load-time';
         loadTimeElement.innerHTML = `页面加载时间: ${loadTimeSeconds} 秒`;
         
-        loadTimeElement.style.cssText = `
-          text-align: center; 
-          color: #666; 
-          font-size: 0.9rem; 
-          margin-top: 0.1rem; 
-          margin-bottom: 0.2rem; 
-          padding: 0.1rem 0; 
-          font-family: inherit; 
-          background: transparent; 
-          border: none; 
-          line-height: 1.2;
-          opacity: 0.9;
-        `;
-        
         return loadTimeElement;
       }
       
@@ -896,8 +864,8 @@ inject:
         }
       });
       
-      // 兼容 SWUP 单页应用
-      if (typeof swup !== 'undefined') {
+      // 兼容 SWUP 单页应用（安全判空，避免 swup.hooks 未初始化报错）
+      if (typeof swup !== 'undefined' && swup && swup.hooks && typeof swup.hooks.on === 'function') {
         swup.hooks.on('page:view', function() {
           setTimeout(() => {
             const footer = document.querySelector('footer') || document.querySelector('.footer');
@@ -934,21 +902,10 @@ plugins:
     enable: true # Whether to enable
     type: mini # fixed, mini
     audios:
-      - name: 半岛铁盒 # audio name
-        artist: 周杰伦 # audio artist
-        url: https://echeverra.cn/wp-content/uploads/2022/05/周杰伦-半岛铁盒.mp3  # audio url
-        cover: /images/music1.webp # audio cover url
-        lrc: https://dlink.host/1drv/aHR0cHM6Ly8xZHJ2Lm1zL3UvYy80MGEyNmE5ZTllZTYzMDQ4L0ViWmh6cWZnTlE1RGdnUGtyalZjSURzQjhnY2Jidnp0YjJ1YVRPbE5kTFVNMmc_ZT1hcktxVXg.lrc # audio cover lrc
-      - name: ᐇ # audio name
-        artist: Seto  # audio artist
-        url: https://dlink.host/1drv/aHR0cHM6Ly8xZHJ2Lm1zL3UvYy80MGEyNmE5ZTllZTYzMDQ4L0VZclBMc2w3YVlKRWpfXzFyVmw1Yks0QkpYb1JZRGR6bV9lMElnaFNjTkM3RHc_ZT1KaWN2dEg.mp3 # audio url
-        cover: /images/music2.webp # audio cover url
-        lrc: https://dlink.host/1drv/aHR0cHM6Ly8xZHJ2Lm1zL3UvYy80MGEyNmE5ZTllZTYzMDQ4L0VYQ2FxLWV0Qi1kQ3VwT2pxMUhiQ1JzQkdZYzZGNG54OHNxdnZJMC1OSzUwUXc_ZT1pb1I5NjE.lrc # audio cover lrc
       - name: 当爱已成往事 # audio name
         artist: 张国荣 # audio artist
         url: https://image.cakee.eu.org/%E5%BC%A0%E5%9B%BD%E8%8D%A3%20-%20%E5%BD%93%E7%88%B1%E5%B7%B2%E6%88%90%E5%BE%80%E4%BA%8B.mp3  # audio url
-        cover: https://p2.music.126.net/5S903s30X7BZaSgJzqTgDw==/109951165291604535.jpg # audio cover url
-       # lrc: https://dlink.host/1drv/aHR0cHM6Ly8xZHJ2Lm1zL3UvYy80MGEyNmE5ZTllZTYzMDQ4L0ViWmh6cWZnTlE1RGdnUGtyalZjSURzQjhnY2Jidnp0YjJ1YVRPbE5kTFVNMmc_ZT1hcktxVXg.lrc # audio cover lrc
+        cover: /images/music1.webp # local cover to avoid extra external image request
       # .... you can add more audios here
   # Mermaid JS. Requires hexo-filter-mermaid-diagrams (npm i hexo-filter-mermaid-diagrams). See https://mermaid.js.org/
   mermaid:

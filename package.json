@@ -16,8 +16,10 @@
     "hexo": "^7.0.0",
     "hexo-abbrlink": "^2.2.1",
     "hexo-butterfly-categories-card": "^1.0.0",
+    "hexo-clean-css": "^2.0.0",
     "hexo-deployer-git": "^4.0.0",
     "hexo-deployer-upyun": "^0.0.2",
+    "hexo-filter-responsive-images": "^1.9.0",
     "hexo-generator-archive": "^2.0.0",
     "hexo-generator-category": "^2.0.0",
     "hexo-generator-feed": "^3.0.0",
@@ -34,5 +36,8 @@
     "hexo-theme-redefine": "^2.8.5",
     "hexo-wordcount": "^6.0.1",
     "install": "^0.13.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.3"
   }
 }
