@@ -7,10 +7,12 @@
 
 	<div class="page-template-content markdown-body">
 		<% if (!pageData) { %>
-		<h1><%- page.title %></h1>
+			<% if (page.kicker) { %><div class="section-label"><%= page.kicker %></div><% } %>
+			<h1 class="page-title-header"><%= page.title %></h1>
 		<% } %>
 
 		<%- page.content %>
+		<% if (page.text_counter) { %><%- partial('pages/text-counter') %><% } %>
 	</div>
 
 	<div class="page-template-comments">
@@ -20,4 +22,6 @@
 	</div>
 </div>
 
-<%- partial('utils/paginator', {pageObject: page}) %>
+<% if (page.total > 1) { %>
+	<%- partial('utils/paginator', {pageObject: page}) %>
+<% } %>

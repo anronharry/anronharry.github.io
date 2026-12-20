@@ -72,7 +72,7 @@ global:
   # Effects on mouse hover
   hover:
     shadow: true # shadow effect
-    scale: true # scale effect
+    scale: false # scale effect
   # Scroll progress
   scroll_progress:
     bar: true # progress bar
@@ -170,7 +170,7 @@ home_banner:
     style: default # default, reverse, center
     # Social links
     links:
-      github: https://github.com/
+      github: https://github.com/anronharry
       instagram: # your Instagram URL
       zhihu:  # your ZhiHu URL
       twitter:  # your twitter URL
@@ -214,6 +214,15 @@ navbar:
     友链:
       path: /link/
       icon: fa-regular fa-link
+    探索:
+      icon: fa-regular fa-compass
+      submenus:
+        工具箱: /tools/
+        随记: /notes/
+        书签: /bookmarks/
+    关于:
+      path: /about/
+      icon: fa-regular fa-user
     # Archives: 
     #   path: /archives 
     #   icon: fa-regular fa-archive # can be empty
@@ -469,7 +478,7 @@ inject:
       }
 
       /* 纯代码瑞士建筑网格背景（0 图片请求，自动适配深浅模式） */
-      .home-banner-background {
+      .page-container {
         background-color: var(--swiss-paper) !important;
         background-image:
           linear-gradient(to right, var(--swiss-grid-major) 1px, transparent 1px),
@@ -478,15 +487,14 @@ inject:
           linear-gradient(to bottom, var(--swiss-grid-minor) 1px, transparent 1px) !important;
         background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px !important;
         background-position: -1px -1px !important;
-        filter: none !important;
-        transform: none !important;
       }
-      .home-banner-background img {
+      .home-banner-background {
         display: none !important;
       }
 
       /* 导航栏：全宽通栏磨砂 + 1px 底部分割线（兼容亮/暗实时切换） */
       .navbar-container {
+        background-image: none !important;
         background-color: rgba(250, 250, 250, 0.88) !important;
         border-bottom: 1px solid var(--swiss-line) !important;
         backdrop-filter: blur(12px);
@@ -519,7 +527,7 @@ inject:
       .home-banner-container::before,
       .home-banner-container::after {
         position: absolute;
-        font-family: 'GeistMono', ui-monospace, monospace;
+        font-family: 'Geist Mono', ui-monospace, monospace;
         font-size: 0.9rem;
         color: var(--swiss-line-strong);
         pointer-events: none;
@@ -548,7 +556,7 @@ inject:
       .home-banner-container .description::before {
         content: "INDEX // SWISS GRID";
         display: block;
-        font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         font-size: 0.75rem;
         letter-spacing: 0.18em;
         color: var(--swiss-red);
@@ -584,12 +592,10 @@ inject:
       .home-article-item,
       .sidebar-links,
       .sidebar-content,
-      .article-content,
       .post-card,
-      .archive-list-container,
-      .category-list-container,
-      .tag-list-container,
-      .friends-link-container {
+      .archive-container,
+      .page-template-container,
+      .article-content-container {
         background-color: var(--swiss-surface) !important;
         border: 1px solid var(--swiss-line) !important;
         border-radius: 16px !important;
@@ -620,7 +626,7 @@ inject:
       .home-article-meta-info,
       .article-meta-info,
       .page-load-time {
-        font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         font-variant-numeric: tabular-nums;
       }
       /* 防止 "阅读全文 >" 换行 */
@@ -657,7 +663,7 @@ inject:
         border-bottom-color: var(--swiss-red);
       }
       .markdown-body :not(pre) > code {
-        font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         border: 1px solid var(--swiss-line);
         border-radius: 6px !important;
       }
@@ -757,31 +763,6 @@ inject:
         box-shadow: none !important;
       }
 
-      /* 页脚：干净的瑞士排版收尾 */
-      footer.footer {
-        border-top: 1px solid var(--swiss-line) !important;
-        background: var(--swiss-paper) !important;
-        padding-top: 1.5rem;
-        padding-bottom: 1.5rem;
-      }
-      .swiss-colophon {
-        display: inline-block;
-        color: var(--swiss-ink);
-        font-weight: 500;
-        letter-spacing: 0.06em;
-        padding: 0.25rem 0.9rem;
-        border: 1px solid var(--swiss-line-strong);
-        border-radius: 9999px;
-      }
-      .page-load-time {
-        text-align: center;
-        color: var(--third-text-color, var(--swiss-muted));
-        font-size: 0.875rem;
-        margin: 0.35rem 0 0;
-        font-family: inherit;
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 0.01em;
-      }
       </style>
     - |
       <!-- Twikoo评论系统交互增强 -->
@@ -864,12 +845,13 @@ inject:
           renderLoadTime(ms);
         });
 
-        document.addEventListener('swup:contentReplaced', function () {
-          setTimeout(function () {
-            if (!document.querySelector('.page-load-time')) {
-              renderLoadTime(performance.now());
-            }
-          }, 80);
+        document.addEventListener('DOMContentLoaded', function () {
+          if (typeof swup === 'undefined') return;
+          let start;
+          swup.hooks.on('visit:start', () => { start = performance.now(); });
+          swup.hooks.on('page:view', () => {
+            if (start !== undefined) renderLoadTime(performance.now() - start);
+          });
         });
       })();
       </script>
@@ -882,16 +864,9 @@ plugins:
   # RSS feed. Requires hexo-generator-feed (npm i hexo-generator-feed). See https://github.com/hexojs/hexo-generator-feed
   feed:
     enable: false # Whether to enable
-  # Aplayer. See https://github.com/DIYgod/APlayer
   aplayer:
-    enable: true # Whether to enable
-    type: mini # fixed, mini
-    audios:
-      - name: 当爱已成往事 # audio name
-        artist: 张国荣 # audio artist
-        url: https://image.cakee.eu.org/%E5%BC%A0%E5%9B%BD%E8%8D%A3%20-%20%E5%BD%93%E7%88%B1%E5%B7%B2%E6%88%90%E5%BE%80%E4%BA%8B.mp3  # audio url
-        cover: /images/music1.webp # local cover to avoid extra external image request
-      # .... you can add more audios here
+    enable: false
+    audios: []
   # Mermaid JS. Requires hexo-filter-mermaid-diagrams (npm i hexo-filter-mermaid-diagrams). See https://mermaid.js.org/
   mermaid:
     enable: false # enable mermaid or not

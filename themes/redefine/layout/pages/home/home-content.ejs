@@ -55,7 +55,9 @@
         <% }) %>
     </ul>
 
-    <div class="home-paginator px-7 py-5">
-        <%- partial('utils/paginator', {pageObject: page}) %>
-    </div>
+    <% if (page.total > 1) { %>
+        <div class="home-paginator px-7 py-5">
+            <%- partial('utils/paginator', {pageObject: page}) %>
+        </div>
+    <% } %>
 </div>

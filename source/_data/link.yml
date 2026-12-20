@@ -1,11 +1,11 @@
-- links_category: technical
-  has_thumbnail: true
+- links_category: 技术与生活
+  has_thumbnail: false
   list:
       - name: shiyuda试验田
         link: https://shiquda.link/
         description: Read with Wonder, Think with Nonsense, Create with Fun.
-        avatar: https://cdn.jsdelivr.net/gh/anronharry/blog-images/avatars/link1.png
-        thumbnail: https://cdn.jsdelivr.net/gh/anronharry/blog-images/avatars/link1.png
+        avatar: /images/link1.png
+        thumbnail: /images/link1.png
       - name: lurk
         link: https://633399.xyz/
         description: 风吹哪页读哪页
