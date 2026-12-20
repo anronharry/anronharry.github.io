@@ -13,7 +13,7 @@ test('shared layout loads the site stylesheet without the music player', () => {
   assert.ok(read('css/ron.css').length);
   for (const file of pages) {
     const html = read(file);
-    assert.match(html, /href="\/css\/ron\.css"/, file);
+    assert.match(html, /href="\/css\/ron\.css\?v=[a-f0-9]+"/, file);
     assert.doesNotMatch(html, /id="aplayer"|tool-aplayer|src="[^"]*aplayer[^"]*\.js"|\.mp3\b/i, file);
     assert.equal((html.match(/<footer class="footer"/g) || []).length, 1, file);
   }
